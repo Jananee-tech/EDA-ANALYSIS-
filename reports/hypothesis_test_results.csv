@@ -1,0 +1,9 @@
+Hypothesis,Test,Statistic,p-value,Effect size,Effect metric,Reject H0 (α=.05),Reading
+H1: Discount and profit margin are unrelated,Spearman correlation,-0.647168752608691,0.0,-0.647168752608691,rho,True,Strong negative association
+H2: Margin is equal for discounted and full-price lines,Mann-Whitney U,4670288.0,0.0,0.6399110056765647,rank-biserial,True,Median margin 10.0% (discounted) vs 34.0% (full price)
+H3: Profit per line is the same in all segments,Kruskal-Wallis,4.1126528570516925,0.1279230422207361,0.00020734643802646898,epsilon²,False,Negligible effect
+H4: Sales per line is the same in all regions,Kruskal-Wallis,26.433276384957498,7.739050036406318e-06,0.0023000860212953962,epsilon²,True,Negligible effect
+H5: Return rate is independent of category,Chi-square,0.8454724036343417,0.6552514644601268,0.0,Cramér's V,False,Negligible
+H6: Probability of a loss is independent of discount band,Chi-square,6911.438791053045,0.0,0.8232848270750139,Cramér's V,True,Strong association
+H7: Ship mode choice is independent of segment,Chi-square,24.552531089429166,0.0004131088229647519,0.030171201630826296,Cramér's V,True,Negligible
+H8: Days to ship are the same across ship modes,Kruskal-Wallis,6119.776156217808,0.0,0.6003902783880849,epsilon²,True,Large effect

@@ -1,0 +1,19 @@
+Check,Rows affected,Severity,Action
+Missing values in any column,0,Info,None needed
+Exact duplicate order lines,2,Medium,Removed in clean_orders()
+Ship Date before Order Date,0,High,None needed
+Same-day shipping (0 days),523,Info,Plausible for Same Day mode; verify
+Non-positive Sales or Quantity,0,High,None needed
+Discount outside 0-1,0,High,None needed
+Orders dated after the date this notebook is run,233,Low,Dataset is synthetic/sample; check extract date if used for real reporting
+US postal codes with < 5 digits (leading zero lost),438,Medium,Cast to text and zero-pad (done)
+Mixed data types in Postal Code,1,Medium,Cast to text (done)
+Product IDs with multiple Product Names,32,Medium,Use Product ID as key; consider a product master table
+Customer IDs with multiple names,0,Medium,None needed
+Returns referencing unknown orders,0,High,None needed
+Orders with no manager mapping,0,Medium,None needed
+Loss-making order lines (Profit < 0),1900,Info,"Genuine signal, keep; analyse by discount"
+Lines with discount >= 70%,725,Medium,Review pricing policy; may be clearance
+Sales outliers (global IQR rule),1183,Info,Keep; use log scale / robust stats
+Return flag only exists for returned orders (no explicit 'No'),9394,Low,Treated missing as not returned (documented)
+Single-currency assumption,10194,Low,Confirm currency; data contains United States and Canada
